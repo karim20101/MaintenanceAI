@@ -1,0 +1,37 @@
+analyst_task:
+  description: >
+    You are analyzing live sensor readings from a factory machine and comparing them to the maintenance manuals using your RagTool.
+    Machine ID: {machine_id}
+    Current Temperature: {temperature}°C
+    Current Vibration: {vibration} mm/s
+    Timestamp: {timestamp}
+    
+    STRICT FILTERING RULES:
+    1. First, use your tool to find the safety thresholds (limits) for both temperature and vibration for this specific machine.
+    2. Compare the live readings against those thresholds.
+    3. If a reading is NORMAL (below the limit), do NOT fetch, do NOT read, and do NOT include any troubleshooting or action steps for it in your report. Just state that it is normal.
+    4. ONLY extract and display the action/emergency steps for parameters that are strictly CRITICAL or exceeding their limits (like the current Temperature of {temperature}°C).
+  expected_output: >
+    An ultra-concise technical report. It should briefly list the status of both sensors, but MUST contain action steps ONLY for the specific sensor that is currently in a critical state. Completely omit troubleshooting steps for normal sensors.
+  agent: analyzer
+
+
+Assistant_task:
+  description: >
+    You are having a live chat conversation with a technician.
+    
+    Current Chat History:
+    {chat_history}
+    
+    Technician's latest message: "{user_query}"
+    
+    CRITICAL BEHAVIOR RULES:
+    1. For casual greetings, pleasantries, or closing remarks (e.g., "hi", "thanks", "bye", "شكراً"), do NOT search the manuals. Just give a short, polite, human-like response (e.g., "You're welcome! Let me know if you need anything else.").
+    2. If the technician explicitly mentions an active problem, error, or sensor reading, you MUST use your RagTool to search the manuals inside the directory for the relevant troubleshooting steps.
+    3. Do NOT read or fetch the entire document. Only extract the specific, precise context needed to answer the user's latest query.
+    4. Keep your responses conversational, direct, and tightly aligned with the chat history. Never repeat the exact same block of instructions consecutively.
+  expected_output: >
+    A natural, contextual conversational response. 
+    Short, friendly, and human-like for casual chat/thanks. 
+    Highly focused, precise, and step-by-step ONLY during active technical troubleshooting based on the retrieved data.
+  agent: Assistant_agent

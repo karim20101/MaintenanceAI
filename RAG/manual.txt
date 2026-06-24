@@ -1,0 +1,55 @@
+================================================================================
+CENTRIFUGAL PUMP MAINTENANCE MANUAL & STANDARD OPERATING PROCEDURES (SOP)
+================================================================================
+
+SAFETY FIRST MANDATORY PROTOCOL:
+Before performing any inspection, maintenance, or troubleshooting, you MUST perform Lockout/Tagout (LOTO), isolate all electrical power sources, and ensure the pump is fully depressurized and cooled down to ambient temperature.
+
+--------------------------------------------------------------------------------
+SECTION 1: HIGH TEMPERATURE TROUBLESHOOTING GUIDE (Threshold > 85°C)
+--------------------------------------------------------------------------------
+If the pump bearing housing or casing temperature exceeds 85°C, follow these technical troubleshooting steps in order:
+
+1. CHECK LUBRICANT LEVEL AND QUALITY:
+   - Inspect the oil sight glass or dipstick. Low oil levels cause high friction and rapid heat buildup.
+   - Check for oil contamination. If the oil appears milky or dark, water or debris has entered.
+   - ACTION: Top up the oil or perform a complete oil flush and replace with the specified industrial lubricant grade.
+
+2. INSPECT FOR MECHANICAL SEAL OR PACKING FRICTION:
+   - Check if the mechanical seal flush line is clear and providing proper cooling.
+   - If the pump uses gland packing, check for overtightening. Gland packing must drip slightly (20-30 drops per minute) to maintain cooling.
+   - ACTION: Flush the cooling lines, or slightly loosen the gland nuts if overtightened.
+
+3. INSPECT FOR INTERNAL RECIRCULATION OR CLOGGING:
+   - Check suction and discharge valves. Partially closed suction valves cause cavitation and overheating.
+   - ACTION: Ensure all process valves are fully opened and clean the suction strainer from any debris or blockage.
+
+4. BEARING WEAR INSPECTION:
+   - Listen for abnormal grinding noises coming from the bearing housing using a mechanic's stethoscope.
+   - ACTION: If bearings are worn out or damaged, schedule an immediate pump shutdown for bearing replacement.
+
+--------------------------------------------------------------------------------
+SECTION 2: HIGH VIBRATION TROUBLESHOOTING GUIDE (Threshold > 2.0 mm/s)
+--------------------------------------------------------------------------------
+If the pump vibration levels exceed 2.0 mm/s (or the specific safety threshold), follow these technical troubleshooting steps in order:
+
+1. CHECK FOR COUPLING MISALIGNMENT:
+   - Shaft misalignment between the motor and the pump is the number one cause of high vibration.
+   - ACTION: Use a dial indicator or a laser alignment tool to check for parallel and angular misalignment. Realign the motor to the pump within allowable tolerances (typically < 0.05 mm).
+
+2. INSPECT FOR IMPELLER IMBALANCE OR DAMAGE:
+   - Debris caught in the impeller channels or physical erosion/corrosion of the impeller blades creates severe dynamic imbalance.
+   - ACTION: Shut down the pump, open the casing, inspect the impeller, clean any foreign objects, and re-balance or replace the impeller if eroded.
+
+3. CHECK FOR LOOSE HOLD-DOWN BOLTS (FOUNDATION SOFT FOOT):
+   - Loose structural bolts on the pump baseplate or motor feet cause structural resonance and vibration.
+   - ACTION: Inspect and torque all foundation and casing bolts to the manufacturer's specified rating. Check for a "soft foot" condition using feeler gauges.
+
+4. INSPECT FOR CAVITATION:
+   - Cavitation sounds like "pumping rocks" and causes severe high-frequency vibrations. It happens due to low Net Positive Suction Head (NPSH).
+   - ACTION: Check if the suction pressure is too low, increase suction fluid level, or reduce pump flow rate by slightly throttling the discharge valve.
+
+5. BEARING DEGRADATION:
+   - Severe bearing wear causes shaft play and high vibration.
+   - ACTION: Check bearing clearances and replace immediately if clearances exceed limits.
+================================================================================

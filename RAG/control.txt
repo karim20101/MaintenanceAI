@@ -1,0 +1,109 @@
+================================================================================
+TECHNICAL SPECIFICATION & CONTROL PANEL DOCUMENTATION (20kW STAR-DELTA PUMP)
+================================================================================
+System Design: Star-Delta Starter (Standard for 20kW / ~27HP Motor)
+Purpose: Reference Document for AI Troubleshooting Agent
+File Version: 1.0
+Date: June 2026
+================================================================================
+
+--------------------------------------------------------------------------------
+1. BILL OF MATERIALS (BOM) & COMPONENT IDENTIFICATION (AutoCAD Tags)
+--------------------------------------------------------------------------------
+[Q1]  Main Circuit Breaker (MCCB 63A)
+      - Function: Short-circuit and overall overcurrent protection for the panel.
+      
+[Q2]  Control Circuit Breaker (MCB 1P 6A)
+      - Function: Protects and isolates the control circuit and pilot indicators.
+      
+[KM1] Main (Line) Contactor
+      - Function: Continuously energizes the pump terminals during operation.
+      
+[KM2] Delta Contactor
+      - Function: Connects the pump windings in Delta configuration after startup.
+      
+[KM3] Star Contactor
+      - Function: Shorts the pump windings in Star configuration to reduce starting current.
+      
+[F1]  Thermal Overload Relay
+      - Function: Protects the motor from drawing excessive current (overload).
+      
+[KT1] Star-Delta Timer
+      - Function: Manages transition timing from Star to Delta (typically 5-7 seconds).
+      
+[K1]  Phase Failure & Sequence Relay
+      - Function: Protects against phase loss, phase reversal, or under/over voltage.
+      
+[K2]  Floatless Relay / Water Level Controller
+      - Function: Connects to well/tank probes to prevent dry running.
+      
+[K3]  Thermistor Protection Relay (PTC)
+      - Function: Monitors internal winding temperature sensors of the pump.
+      
+[S1]  Emergency Stop Button (NC Contact)
+      - Function: Instantly cuts off all control power in emergency situations.
+      
+[S2]  Selector Switch (Hand / Off / Auto)
+      - Function: Determines the control mode (Manual, Disabled, or Automated).
+      
+[S3]  Start Push Button (NO Contact)
+      - Function: Manages manual starting sequence.
+      
+[S4]  Stop Push Button (NC Contact)
+      - Function: Manages manual stopping sequence.
+
+--------------------------------------------------------------------------------
+2. PILOT LIGHTS & ALARM INDICATORS (Diagnostic Tags)
+--------------------------------------------------------------------------------
+[H1]  White/Yellow | Power On Indicator
+      - State: ON when main incoming phases (R-S-T) are live.
+      
+[H2]  Green        | Pump Running Indicator
+      - State: ON when [KM2] (Delta) is engaged (Pump running at full capacity).
+      
+[H3]  Red          | Overload Trip Alarm
+      - State: ON when [F1] (97-98) closes due to motor drawing excessive current.
+      
+[H4]  Orange       | Phase Sequence / Failure Alarm
+      - State: ON when [K1] detects missing phase or phase inversion.
+      
+[H5]  Blue         | Dry Run / Low Water Alarm
+      - State: ON when [K2] detects insufficient water levels in the source.
+      
+[H6]  Flashing Red | Over-Temperature Alarm
+      - State: ON when [K3] detects winding temperature exceeding safe thresholds.
+
+--------------------------------------------------------------------------------
+3. ELECTRICAL WIRING LOGIC & CIRCUITS DESCRIPTION
+--------------------------------------------------------------------------------
+A. Power Circuit (Main 3-Phase Path):
+   - Incoming 3-Phase supply (L1, L2, L3) terminates directly into Main Breaker [Q1].
+   - From the output of [Q1], the lines split to feed the top inputs of Main Contactor [KM1] and Delta Contactor [KM2] in parallel.
+   - Thermal Overload [F1] is mechanically and electrically docked directly underneath Main Contactor [KM1].
+   - The output terminals of [F1] connect straight to the initial pump winding terminals (U1, V1, W1).
+   - The bottom terminals of Star Contactor [KM3] are permanently shorted together (forming the Star node).
+   - The top terminals of [KM3] are linked to the bottom terminals of Delta Contactor [KM2], and from this junction, 3 wires go to the secondary pump winding terminals (V2, W2, U2).
+
+B. Control & Safety Protection Circuit (Series Interlock System):
+   - Phase L1 is tapped from the output of [Q2] to form the main control line.
+   - To enforce bulletproof security, the line passes through all protective relay NC (Normally Closed) contacts in a strict series loop:
+     [Q2 Out] -> [S1 Emergency Stop NC] -> [K1 Phase Relay 11-14 NC] -> [K2 Dry Run NC] -> [K3 PTC NC] -> [F1 Overload 95-96 NC].
+   
+   *CRITICAL AI INTERPRETATION NOTE:* If ANY protection device trips, the series circuit breaks instantly, dropping out the contactors and cutting off the pump immediately. The respective open contacts divert power to light up the matching diagnostic lamp ([H3], [H4], [H5], or [H6]).
+
+   - After passing the safety loop, the wire reaches Selector Switch [S2]:
+     * Auto Position: Routes control voltage to an external remote controller or float switch.
+     * Hand Position: Routes control voltage through manual buttons [S4] (Stop) and [S3] (Start), locked in by [KM1] holding auxiliary contact.
+   - When startup triggers: [KM1], Timer [KT1], and [KM3] activate simultaneously.
+   - Once [KT1] finishes its countdown, it opens the Star path, drops [KM3], and instantly closes the Delta path to activate [KM2]. The green lamp [H2] turns ON.
+
+--------------------------------------------------------------------------------
+4. AI AGENT TROUBLESHOOTING KNOWLEDGE BASE (Diagnostic Rules)
+--------------------------------------------------------------------------------
+RULE 01: IF [H1] is OFF -> Check main power supply line, check [Q1] and [Q2] status.
+RULE 02: IF [H3] is ON  -> Motor drew excessive current. Check for mechanical binding, pump jam, or incorrect [F1] current setting. Measure actual running current.
+RULE 03: IF [H4] is ON  -> Phase fault. Check incoming supply using a multimeter. Verify all three phases are present and matching correct phase rotation.
+RULE 04: IF [H5] is ON  -> Dry run condition. Source water is depleted. Wait for recovery or inspect water level probes.
+RULE 05: IF [H6] is ON  -> Motor overheating. Allow the pump to cool down. Verify internal thermal sensor continuity and check cooling fan/shroud.
+RULE 06: IF No Alarms are active, but pump refuses to start -> Verify [S1] is pulled out, check if [S2] is correctly set, check for breaks in the control circuit loop.
+================================================================================
